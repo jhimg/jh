@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>에른 인물 지도 · 회귀한 그녀들이 나를 전부 다르게 기억한다</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#14161c;color:#e9e6df;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}
+body{margin:0}main{max-width:1040px;margin:auto;padding:40px 24px;display:grid;grid-template-columns:1.38fr 1fr;gap:0 44px;align-items:start}
+h1{margin:0;font:700 32px/1.4 Batang,serif;color:#fff2d9}
+p{margin:8px 0 18px;color:#c5cbd5}
+section{grid-column:2}figure{margin:0;grid-column:1;grid-row:1/4}
+canvas,img{width:100%;height:auto;display:block}
+form{display:flex;gap:10px;margin-bottom:22px}
+input,button{font:inherit;padding:10px 14px;border:1px solid #707b90;border-radius:5px}
+input{width:0;flex:auto;background:#1d2431;color:#fff;letter-spacing:.08em}
+input::placeholder{letter-spacing:normal;color:#bac2d0}
+button{background:#ecd1ac;color:#201c18;font-weight:bold;border-color:transparent;cursor:pointer}button:hover{background:#ffebcb}
+:focus-visible{outline:3px solid #ff998e;outline-offset:3px}
+dl{margin:0 0 20px}dl div{display:grid;grid-template-columns:7.4em 1fr;border-top:1px solid #3c4556;padding:13px 0}
+dd{margin:0}dt{color:#f4c693;font-weight:700}
+#status{color:#ffad9f}a{color:#efcfac;text-underline-offset:4px;display:inline-block;padding-block:10px}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:18px;padding:22px 16px}header,figure,section{width:100%}h1{font-size:26px}form{margin:0}figure{margin-inline:-10px;width:calc(100% + 20px)}p{margin-bottom:12px}}
+</style>
+<main>
+<header>
+  <h1>에른 인물 지도</h1>
+  <p>채팅에서 <b>/위치</b>를 불렀을 때 확인한 장소예요. 다시 보려면 그때 받은 숫자 여덟 자리를 넣어 주세요.</p>
+  <form>
+    <input aria-label="여덟 자리 위치 코드" placeholder="위치 코드 8자리" inputmode="numeric" autocomplete="off" required>
+    <button>위치 표시</button>
+  </form>
+  <div role="status" id="status"></div>
+</header>
+<figure>
+  <img src="ern.png" width="1200" height="1500" alt="에른의 아홉 장소 약도">
+</figure>
+<section aria-label="장소별 인물">
+  <dl></dl>
+  <p>같은 장소에 있는 사람은 함께 표시해요. 위치를 모르거나 약도 밖에 있는 사람은 표시하지 않아요.</p>
+  <a href="regress.html#단축어">단축어 사용법 보기</a>
+</section>
+</main>
+<script>
+const people=['세라핀','카야','이리스','로웬','니아','피오나','바르트','에드문트'];
+const sites=[null,['북문',600,570],['늦은 불빛',200,570],['빵집',1000,570],['종탑',600,960],['문서고',200,960],['수비대',1000,960],['영주관',358,1320],['아랫마을',842,1320],['눈길',600,175]];
+const input=document.querySelector('input'), statusLine=document.querySelector('#status');
+const list=document.querySelector('dl'), base=document.querySelector('img');
+const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+canvas.width=1200;canvas.height=1500;
+canvas.setAttribute('role','img');
+canvas.setAttribute('aria-label','에른의 인물 위치 약도. 아래에 장소별 명단이 있습니다.');
+function render(code){
+  const valid=/^[0-9]{8}$/.test(code);
+  list.replaceChildren();
+  statusLine.textContent=code&&!valid?'숫자 여덟 자리를 그대로 입력해 주세요.':'';
+  if(!base.naturalWidth)return;
+  ctx.drawImage(base,0,0);
+  if(!valid)return;
+  if(code==='00000000')statusLine.textContent='지금 약도에 표시할 수 있는 인물이 없어요.';
+  sites.forEach((spot,i)=>{
+    if(!spot)return;
+    const names=people.filter((_,k)=>Number(code[k])===i);
+    if(!names.length)return;
+    const [place,x,y]=spot;
+    const row=document.createElement('div'), title=document.createElement('dt'), value=document.createElement('dd');
+    title.textContent=i+'  '+place;value.textContent=names.join(', ');row.append(title,value);list.append(row);
+    const step=names.length>6?3:2;
+    const lines=[];
+    for(let n=0;n<names.length;n+=step)lines.push(names.slice(n,n+step).join(' · '));
+    const top=y+44,h=lines.length===3?42:51;
+    ctx.fillStyle='#963d36';
+    ctx.beginPath();ctx.moveTo(x,top-10);ctx.lineTo(x-15,top+3);ctx.lineTo(x+15,top+3);ctx.fill();
+    ctx.beginPath();ctx.roundRect(x-176,top,352,h*lines.length+6,10);ctx.fill();
+    ctx.fillStyle='#fff7e7';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='bold '+(step===3?32:42)+'px "Malgun Gothic", sans-serif';
+    lines.forEach((line,j)=>ctx.fillText(line,x,top+3+h*(j+.5),332));
+  });
+}
+function refresh(){input.value=location.hash.slice(1);render(input.value)}
+document.querySelector('form').addEventListener('submit',e=>{
+  e.preventDefault();const code=input.value.trim();
+  if(!/^[0-9]{8}$/.test(code)){render(code);input.focus();return}
+  history.replaceState(null,'','#'+code);refresh();
+});
+addEventListener('hashchange',refresh);
+function ready(){base.replaceWith(canvas);refresh()}
+if(base.naturalWidth)ready();else base.addEventListener('load',ready,{once:true});
+</script>
+</html>
