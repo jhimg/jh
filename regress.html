@@ -25,6 +25,53 @@ dl{margin:0;font-size:15px}dt{color:var(--sub);margin-top:10px}dd{margin:0}
 .pl h3{font-size:20px;margin-top:12px}.pl p{color:var(--sub);margin:2px 0 0;font-size:15px}
 @media(max-width:700px){.pl{grid-template-columns:1fr}.pl figure:first-child img{aspect-ratio:3/2}}
 details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:24px;max-width:680px}summary{cursor:pointer;color:var(--red)}
+
+.g{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.p.with-album{position:relative;cursor:pointer}
+.portrait{position:relative}
+.album-open,.album button{color:var(--tx);font:inherit;cursor:pointer;border:0;background:none;padding:0}
+.album-open{position:absolute;bottom:12px;right:12px;padding:8px 13px;display:flex;align-items:center;gap:7px;border-radius:7px;background:#14161ce8;font-size:14px;font-weight:600;min-height:40px}
+.album-open svg,.album svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:21px;height:21px;flex-shrink:0}
+.with-album:hover .album-open,.album-open:focus-visible{background:var(--tx);color:var(--bg)}
+.with-album:focus-within,.album button:focus-visible{outline:3px solid #ff9387;outline-offset:3px}
+html:has(.album[open]){overflow:hidden;scroll-behavior:auto}
+.album{color-scheme:dark;--pad:clamp(16px,3vw,32px);width:min(996px,94vw);max-width:none;max-height:none;height:min(900px,92vh);height:min(900px,92dvh);border:1px solid var(--line);border-radius:14px;padding:0;background:var(--bg);color:var(--tx);overflow:hidden}
+.album::backdrop{background:rgba(5,7,12,.86)}
+.album[open]{display:flex;flex-direction:column}
+.album [hidden]{display:none!important}
+.album-top,.album-bottom{display:flex;align-items:center;gap:12px;padding:14px var(--pad);flex:none}
+.album-top{border-bottom:1px solid var(--line)}
+.album h2{margin:0;font-size:clamp(21px,3.3vw,28px)}
+.album .counter{color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}
+.album button.tool{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:7px;border-radius:8px}
+.album .close{margin-left:auto}
+.album .close svg{width:25px;height:25px}
+.album button.tool:hover,.album button.tool:focus-visible{background:var(--line)}
+.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;padding:var(--pad);overflow-y:auto;overscroll-behavior:contain;align-content:start;scrollbar-color:#626b80 var(--bg)}
+.album-grid button{display:block;min-width:0;text-align:left;border-radius:7px;scroll-margin:16px}
+.album-grid .photo{aspect-ratio:5/4;display:grid;place-items:center;background:var(--card);border-radius:8px;overflow:hidden}
+.album-grid img{display:block;width:100%;height:auto}
+.album-grid .caption{display:block;margin-top:6px;font-size:15px}
+.album-grid button:hover .photo{outline:2px solid #fa897f;outline-offset:1px}
+.album-grid button:hover .caption{color:#ffa095}
+.album-stage{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.album-stage .picture{display:grid;place-items:center;background:#0c0e13;min-height:0;padding:0;overflow:hidden;touch-action:pan-y pinch-zoom;grid-template:100% / 100%}
+.picture img{width:100%;height:100%;object-fit:contain;grid-area:1 / 1}
+.album-bottom{border-top:1px solid var(--line);justify-content:space-between}
+.album-bottom .pager{display:flex;gap:8px}
+.album .album-bottom button{background:var(--card);padding:0 12px}
+.album .back{padding:0 10px}
+.album .error{font-size:14px;color:var(--sub);text-align:center;padding:10px;grid-area:1 / 1}
+@media(max-width:760px){.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+ .album{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}
+ .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ .album-top{padding:calc(9px + env(safe-area-inset-top)) 12px 9px 16px;gap:8px}
+ .album-bottom{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+ .album .album-bottom button{padding:0 8px}
+ .album .counter{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav><a href="#이야기">이야기</a><a href="#인물">인물</a><a href="#장소">장소</a><a href="#규칙">규칙</a></nav>
 <main><header><h1>회귀한 그녀들이 나를 전부 <b>다르게</b> 기억한다</h1><p>하나는 남편이라 하고, 하나는 날 죽이러 왔다</p></header>
@@ -38,4 +85,149 @@ details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-
 <h3>기울기</h3><p>큰 선택을 할 때마다 당신은 다섯 미래 중 하나의 당신을 닮아 간다. 가장 먼저 알아채는 사람은 그 미래에서 온 그녀다.</p>
 <h3>천천히 움직이는 마음</h3><p>친절 한 번으로 마음이 바뀌지 않는다. 함께 넘긴 위기와 지킨 약속이 쌓여야 한다.</p>
 <details><summary>스포일러 보기: 백 일 뒤</summary><p>백 일째 밤, 도시 밑의 아래문이 열리고 어둠이 온다. 삼켜진 사람은 이름도 얼굴도 잊힌다. 명부에 적힌 이름만은 남는다.</p></details></section>
-</main></body></html>
+</main>
+<dialog class="album" aria-labelledby="album-title">
+  <div class="album-top">
+    <h2 id="album-title"></h2>
+    <span class="counter" aria-live="polite"></span>
+    <button class="tool close" aria-label="사진첩 닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="album-grid"></div>
+  <div class="album-stage" hidden>
+    <div class="picture"></div>
+    <div class="album-bottom">
+      <button class="tool back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>목록</button>
+      <div class="pager">
+        <button class="tool prev" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>이전</button>
+        <button class="tool next" aria-label="다음 사진">다음<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const album = document.querySelector('dialog.album');
+  if (!album || !album.showModal) return;
+  const common = ['기본','미소','놀람','당황','불만','한심','슬픔','전투'];
+  const more = ['큰웃음','기대','장난','어리둥절','경멸','공포','지침','볼당기기','포옹','건배','유혹','결혼'];
+  const scenes = {
+    세라핀:['약병','반지','요리'], 카야:['단검','걱정','투척'],
+    이리스:['일기장','열변','망각'], 로웬:['경례','장갑','명령서'],
+    니아:['열쇠','소매','억지웃음'], 피오나:['빵','잔소리','외상장부']
+  };
+  const names = {큰웃음:'큰 웃음',볼당기기:'볼 당기기',억지웃음:'억지웃음',외상장부:'외상 장부'};
+  const find = selector => album.querySelector(selector);
+  const grid = find('.album-grid'), stage = find('.album-stage'), picture = find('.picture');
+  const title = find('h2'), count = find('.counter');
+  let who, files, selected, from, savedScroll;
+  const label = i => names[files[i]] || files[i];
+  const url = i => 'https://jhimg.github.io/jh/' + who + '_' + files[i] + '.jpg';
+
+  function paint(box, i, small) {
+    const img = new Image();
+    img.alt = small ? '' : who + ' · ' + label(i);
+    img.decoding = 'async';
+    if (small) img.loading = 'lazy';
+    img.onerror = () => {
+      if (!box.contains(img)) return;
+      const fallback = document.createElement(small ? 'span' : 'button');
+      fallback.className = 'error';
+      fallback.textContent = small ? '사진 열기' : '사진을 불러오지 못했어요. 다시 시도';
+      if (!small) fallback.onclick = () => paint(box, i, false);
+      box.replaceChildren(fallback);
+    };
+    box.replaceChildren(img);
+    img.src = url(i);
+  }
+  function show(i) {
+    const first = stage.hidden;
+    if (first) savedScroll = grid.scrollTop;
+    selected = (i + files.length) % files.length;
+    grid.hidden = true;
+    stage.hidden = false;
+    title.textContent = who + ' · ' + label(selected);
+    count.textContent = (selected + 1) + ' / ' + files.length;
+    paint(picture, selected, false);
+    if (first) find('.back').focus({preventScroll:true});
+  }
+  function list() {
+    stage.hidden = true;
+    grid.hidden = false;
+    picture.replaceChildren();
+    title.textContent = who + ' 사진첩';
+    count.textContent = files.length + '장';
+    grid.scrollTop = savedScroll;
+    if (selected !== null) grid.children[selected].focus();
+  }
+  function open(card, trigger, items) {
+    from = trigger;
+    who = card.id;
+    files = items;
+    selected = null;
+    savedScroll = 0;
+    grid.replaceChildren(...items.map((file,i) => {
+      const button = document.createElement('button');
+      button.innerHTML = '<span class="photo"></span><span class="caption"></span>';
+      button.lastElementChild.textContent = label(i);
+      button.onclick = () => show(i);
+      paint(button.firstElementChild,i,true);
+      return button;
+    }));
+    list();
+    album.showModal();
+    grid.scrollTop = 0;
+  }
+  for (const card of document.querySelectorAll('#인물 article.p')) {
+    const special = scenes[card.id];
+    const items = special ? [...common.slice(0,2), ...special, ...common.slice(2), ...more] : common;
+    const portrait = document.createElement('div');
+    const thumb = card.querySelector('img');
+    const trigger = document.createElement('button');
+    trigger.className = 'album-open';
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-label',card.id + ' 사진 ' + items.length + '장 보기');
+    trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="16" height="15" rx="2"/><circle cx="10" cy="8" r="1.4"/><path d="m6 16 5-4 3 2 3-4 4 4M2 7v12a2 2 0 0 0 2 2h13"/></svg>사진 ' + items.length + '장';
+    portrait.className = 'portrait';
+    card.classList.add('with-album');
+    thumb.before(portrait);
+    portrait.append(thumb,trigger);
+    card.onclick = event => {
+      if (!trigger.contains(event.target) && !window.getSelection().isCollapsed) return;
+      open(card,trigger,items);
+    };
+  }
+  find('.close').onclick = () => album.close();
+  find('.prev').onclick = () => show(selected-1);
+  find('.next').onclick = () => show(selected+1);
+  find('.back').onclick = list;
+  album.onclose = () => {
+    grid.replaceChildren();
+    picture.replaceChildren();
+    from.focus({preventScroll:true});
+  };
+  album.oncancel = event => {
+    if (!stage.hidden) {event.preventDefault(); list();}
+  };
+  album.onclick = event => {
+    if (event.target !== album) return;
+    const r = album.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) album.close();
+  };
+  album.onkeydown = event => {
+    if (stage.hidden || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+  };
+  let start;
+  picture.addEventListener('touchstart', e => {start = e.touches.length === 1 ? e.touches[0] : null;},{passive:true});
+  picture.addEventListener('touchcancel', () => {start=null;});
+  picture.addEventListener('touchend', e => {
+    if (!start || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX-start.clientX;
+    const dy = e.changedTouches[0].clientY-start.clientY;
+    if (Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(dy)) show(selected+(dx<0 ? 1 : -1));
+    start = null;
+  },{passive:true});
+})();
+</script>
+</body></html>
