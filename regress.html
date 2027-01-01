@@ -72,14 +72,21 @@ html{color-scheme:dark}
 nav a{padding:9px 4px;white-space:nowrap}
 nav a:focus-visible,.guide summary:focus-visible{outline:3px solid #ff9387;outline-offset:2px}
 nav{padding-block:8px;flex-wrap:wrap}
-.opening{display:grid;grid-template-columns:minmax(0,39%) 1fr;align-items:center;gap:clamp(32px,6vw,76px);padding:50px 0 0}
-.jacket{margin:0;aspect-ratio:2/3;background:#101320;box-shadow:0 18px 36px #090a1080}
+.opening{position:relative;isolation:isolate;display:grid;align-content:center;min-height:calc(100svh - 61px);padding:clamp(46px,6vh,90px) 0}
+.gate,.gate:after{position:absolute;inset:0}
+.gate{z-index:-1}
+.gate img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.gate:after{content:"";background:linear-gradient(90deg,#080f20d9,#091024ad 33%,transparent 69%),linear-gradient(0deg,var(--bg),transparent 16%)}
+.opening-copy{width:min(84%,1320px);margin:auto;color:#fff4df}
+.opening h1{font-size:clamp(52px,5.1vw,88px);font-weight:700;line-height:1.16;letter-spacing:-.038em;margin:0;text-shadow:0 4px 16px #03091b80}
+.opening em{font-style:normal;color:#ff9886}
+.flourish{display:block;margin:clamp(20px,3.3vh,44px) 0;color:#ebc08a}
 .panorama{aspect-ratio:3/1;background:#0f111b;overflow:hidden}
-.jacket svg,.panorama svg{display:block;width:100%;height:auto;overflow:hidden}
-.story{max-width:425px;color:#d0d0d7;font-size:17px;line-height:1.8;text-wrap:pretty}
-.story h2{font-size:clamp(30px,4vw,43px);margin:0 0 12px -.16em;color:#fff3dc;letter-spacing:-.035em}
-.story p{margin:0 0 17px}
-.story .lead{font-size:clamp(17px,2vw,20px);margin-bottom:26px;color:var(--tx)}
+.panorama svg{display:block;width:100%;height:auto;overflow:hidden}
+.story{max-width:min(44vw,450px);color:#e1e5ee;font-size:clamp(16px,1.22vw,18px);line-height:1.72;text-wrap:pretty}
+.story h2{font-size:clamp(25px,2.25vw,34px);margin:0 0 8px -.16em;color:#fff3dc;letter-spacing:-.035em}
+.story p{margin:0 0 12px}
+.story .lead{margin-bottom:18px;color:var(--tx)}
 .story blockquote{color:#ff9185;font-size:clamp(24px,2.8vw,30px);font-weight:700;margin:6px 0 0}
 .lore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,34px);margin-top:32px}
 .lore h3{font-size:clamp(19px,2.15vw,22px);color:#f1dabc;letter-spacing:-.03em}
@@ -88,16 +95,19 @@ main>section>h2{display:flex;align-items:center;gap:20px;margin:70px 0 24px}
 main>section>h2:after{content:"";height:1px;background:var(--line);flex:1}
 @media(max-width:800px){
   .lore{grid-template-columns:1fr;gap:26px}
-  .story{font-size:16px}
-  .opening{gap:28px;grid-template-columns:40% 1fr}
   .lore h3{font-size:22px}
 }
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .opening{--sky:clamp(440px,72svh,850px);min-height:0;padding:0}
+  .gate{height:var(--sky)}
+  .gate img{object-position:84% 50%}
+  .gate:after{background:linear-gradient(0deg,var(--bg) 1%,#111522d6 18%,#0c132044 42%,transparent 63%)}
+  .opening-copy{width:min(88%,610px)}
+  .opening h1{min-height:calc(var(--sky) - 22px);display:block;align-content:end;font-size:clamp(35px,9.5vw,65px);line-height:1.18}
+  .flourish{margin:24px 0;width:170px}
+  .story{width:100%;max-width:none}
+}
 @media(max-width:680px){
-  .opening{display:flex;flex-direction:column;gap:36px;padding-top:26px}
-  .jacket{width:min(100%,350px)}
-  .story{width:100%;max-width:480px}
-  .story h2{font-size:clamp(28px,7vw,34px)}
-  .story .lead{margin-bottom:20px}
   main>section>h2{margin:48px 0 18px}
   .lore{margin-top:24px}
   .panorama{margin-inline:-20px}
@@ -129,39 +139,16 @@ main>section>h2:after{content:"";height:1px;background:var(--line);flex:1}
 @media(max-width:800px){.guide-columns{grid-template-columns:1fr}.guide dl{column-gap:16px}}
 </style></head><body>
 <nav aria-label="작품 소개"><a href="#이야기">이야기</a><a href="#세계관">세계관</a><a href="#플레이가이드">플레이 가이드</a><a href="#인물">인물</a><a href="#장소">장소</a></nav>
-<main>
 <header id="이야기" class="opening">
-  <h1 class="jacket" aria-label="회귀한 그녀들이 나를 전부 다르게 기억한다"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1620" width="1080" height="1620" role="img" aria-label="회귀한 그녀들이 나를 전부 다르게 기억한다">
-  <defs>
-    <clipPath id="seraphin"><path d="M0 0H588L464 1160H0Z"/></clipPath>
-    <clipPath id="kaya"><path d="M588 0H1080V1160H464Z"/></clipPath>
-    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d101b" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#101320" stop-opacity=".82"/>
-      <stop offset=".87" stop-color="#101320"/>
-      <stop offset="1" stop-color="#101320"/>
-    </linearGradient>
-  </defs>
-  <rect width="1080" height="1620" fill="#101320"/>
-  <g id="cover-art">
-    <image clip-path="url(#seraphin)" href="https://jhimg.github.io/jh/세라핀_반지.jpg" x="-485" y="0" width="1440" height="1152"/>
-    <image clip-path="url(#kaya)" href="https://jhimg.github.io/jh/카야_단검.jpg" x="112" y="0" width="1440" height="1152"/>
-    <path d="M588 0L464 1160" stroke="#f9dbab" stroke-width="3"/>
-  </g>
-  <rect y="670" width="1080" height="540" fill="url(#ink)"/>
-  <g fill="none" stroke="#e4c190" stroke-width="2">
-    <path d="M28 60V28H60M1020 28H1052V60M28 1560V1592H60M1020 1592H1052V1560"/>
-    <path d="M285 934H492M588 934H795M515 934L540 910L565 934L540 958Z"/>
-    <path d="M540 891L546 929L579 934L546 939L540 977L534 939L501 934L534 929Z" fill="#f6dbb3" stroke="none"/>
-  </g>
-  <g text-anchor="middle" font-family="'Noto Serif KR','Nanum Myeongjo','Batang','Songti SC',serif" font-weight="700" fill="#fff6e7" letter-spacing="-3">
-    <text x="540" y="1112" font-size="117" textLength="836" lengthAdjust="spacingAndGlyphs">회귀한 그녀들이</text>
-    <text x="540" y="1266" font-size="126" textLength="536" lengthAdjust="spacingAndGlyphs">나를 전부</text>
-    <text x="279" y="1450" font-size="151" fill="#ff665d" textLength="438" lengthAdjust="spacingAndGlyphs">다르게</text>
-    <text x="779" y="1450" font-size="125" textLength="484" lengthAdjust="spacingAndGlyphs">기억한다</text>
-  </g>
-  <path d="M383 1535H512M568 1535H697M530 1535L540 1525L550 1535L540 1545Z" fill="none" stroke="#e4c190" stroke-width="2"/>
-</svg></h1>
+  <div class="gate">
+    <img src="ern-gate-2560.webp" srcset="ern-gate-1600.webp 1600w, ern-gate-2560.webp 2560w, ern-gate-3840.webp 3840w" sizes="(max-width: 760px) 1150px, (max-width: 1350px) 1500px, 100vw" width="3840" height="2160" alt="" fetchpriority="high">
+  </div>
+  <div class="opening-copy">
+  <h1>회귀한 그녀들이<br>나를 전부<br><em>다르게</em> 기억한다</h1>
+  <svg class="flourish" width="226" height="20" viewBox="0 0 226 20" aria-hidden="true" fill="none" stroke="currentColor">
+    <path d="M0 10H93M133 10H226M99 10L113 5L127 10L113 15Z"/>
+    <path d="M113 0L115 8L123 10L115 12L113 20L111 12L103 10L111 8Z" fill="currentColor" stroke="none"/>
+  </svg>
   <div class="story">
     <h2>“처음 뵙겠습니다.”</h2>
     <p class="lead">조금 전까지 나를 ‘여보’라고 부르던 여자였다.</p>
@@ -170,21 +157,21 @@ main>section>h2:after{content:"";height:1px;background:var(--line);flex:1}
     <p>그때, 부러진 단검 하나가 창턱 위로 날아왔다.</p>
     <blockquote>“널 죽이러 왔어.”</blockquote>
   </div>
+  </div>
 </header>
+<main>
 <section id="세계관" class="world">
   <h2>세계관</h2>
   <div class="panorama"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" width="1800" height="600" role="img" aria-label="백 일 뒤, 긴 밤이 온다">
   <defs>
     <linearGradient id="twilight">
-      <stop offset="0" stop-color="#0f111b"/>
-      <stop offset=".23" stop-color="#0f111b"/>
-      <stop offset=".37" stop-color="#0f111b" stop-opacity=".94"/>
-      <stop offset=".62" stop-color="#0f111b" stop-opacity="0"/>
+      <stop offset="0" stop-color="#0f111b" stop-opacity=".5"/>
+      <stop offset=".47" stop-color="#0f111b" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="1800" height="600" fill="#0f111b"/>
   <g id="banner-art">
-    <image href="https://jhimg.github.io/jh/회귀_불타는에른.png" x="460" y="-116" width="1340" height="893"/>
+    <image href="ern-fire-1800.webp" x="0" y="0" width="1800" height="600"/>
   </g>
   <rect width="1800" height="600" fill="url(#twilight)"/>
   <g fill="none" stroke="#dab282" stroke-width="2">
